@@ -84,12 +84,12 @@ const printHeader = (date) => {
 
 const printBody = (calendar) => {
   for (const week of calendar) {
-    const weekString = week.map((day) =>
-      day !== BLANK_SPACE ? day.toString() : "",
-    );
     console.log(
-      weekString
-        .map((day) => day.padStart(CALENDAR_FORMAT_WIDTHS.day))
+      week
+        .map((day) => {
+          const dayString = day !== BLANK_SPACE ? day.toString() : "";
+          return dayString.padStart(CALENDAR_FORMAT_WIDTHS.day);
+        })
         .join(" ")
         .padEnd(CALENDAR_FORMAT_WIDTHS.week),
     );
