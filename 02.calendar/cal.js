@@ -74,10 +74,10 @@ const printCalendar = (calendar, date) => {
 };
 
 const printHeader = (date) => {
+  const monthString = `${date.getMonth() + 1}月`;
+  const yearString = date.getFullYear().toString();
   console.log(
-    `${date.getMonth() + 1}月`.padStart(CALENDAR_FORMAT_WIDTHS.month) +
-      " " +
-      `${date.getFullYear()}`.padEnd(CALENDAR_FORMAT_WIDTHS.year),
+    `${monthString.padStart(CALENDAR_FORMAT_WIDTHS.month)} ${yearString.padEnd(CALENDAR_FORMAT_WIDTHS.year)}`,
   );
   console.log(DAYS_OF_WEEK.join(" ").padEnd(CALENDAR_FORMAT_WIDTHS.wday));
 };
