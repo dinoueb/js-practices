@@ -7,8 +7,8 @@ const DAYS_OF_WEEK = ["日", "月", "火", "水", "木", "金", "土"];
 const SATURDAY = 6;
 const BLANK_SPACE = 0;
 const CALENDAR_FORMAT_WIDTHS = {
-  year: 12,
-  month: 9,
+  title: 22,
+  titleLeft: 6,
   week: 22,
   day: 2,
   wday: 15,
@@ -74,11 +74,8 @@ const printCalendar = (calendar, date) => {
 };
 
 const printHeader = (date) => {
-  const monthString = `${date.getMonth() + 1}月`;
-  const yearString = date.getFullYear().toString();
-  console.log(
-    `${monthString.padStart(CALENDAR_FORMAT_WIDTHS.month)} ${yearString.padEnd(CALENDAR_FORMAT_WIDTHS.year)}`,
-  );
+  const title = `${" ".repeat(CALENDAR_FORMAT_WIDTHS.titleLeft)}${date.getMonth() + 1}月 ${date.getFullYear()}`;
+  console.log(title.padEnd(CALENDAR_FORMAT_WIDTHS.title));
   console.log(DAYS_OF_WEEK.join(" ").padEnd(CALENDAR_FORMAT_WIDTHS.wday));
 };
 
