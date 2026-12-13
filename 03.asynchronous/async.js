@@ -9,7 +9,7 @@ import { run, get } from "./sqlitePromise.js";
 
   const insertedRow = await get(
     "INSERT INTO books(title) VALUES(?) RETURNING id",
-    "asyncFunction",
+    "async",
   );
   console.log(insertedRow.id);
 
