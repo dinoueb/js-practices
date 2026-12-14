@@ -4,7 +4,7 @@ import sqlite3 from "sqlite3";
 
 const db = new sqlite3.Database(":memory:");
 
-const parseParamsAndFunction = (args) => {
+const parseArgs = (args) => {
   return typeof args.at(-1) === "function"
     ? [args.slice(0, -1), args.at(-1)]
     : [args, null];
@@ -12,7 +12,7 @@ const parseParamsAndFunction = (args) => {
 
 const run = (sql, ...args) => {
   return new Promise((resolve, reject) => {
-    const [params, callbackFn] = parseParamsAndFunction(args);
+    const [params, callbackFn] = parseArgs(args);
 
     db.run(sql, params, function (err) {
       if (callbackFn) {
@@ -30,7 +30,7 @@ const run = (sql, ...args) => {
 
 const get = (sql, ...args) => {
   return new Promise((resolve, reject) => {
-    const [params, callbackFn] = parseParamsAndFunction(args);
+    const [params, callbackFn] = parseArgs(args);
 
     db.get(sql, params, (err, row) => {
       if (callbackFn) {
