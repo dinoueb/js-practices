@@ -18,7 +18,7 @@ db.run(
   })
   .then((row) => {
     console.log(row);
-    db.run("DROP TABLE books");
+    return db.run("DROP TABLE books");
   });
 
 await timers.setTimeout(100);
@@ -34,5 +34,5 @@ db.run(
   })
   .catch((err) => {
     console.error(err.message);
-    db.run("DROP TABLE books");
+    return db.run("DROP TABLE books");
   });
