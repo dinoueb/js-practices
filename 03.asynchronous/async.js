@@ -8,13 +8,13 @@ import { run, get } from "./sqlitePromise.js";
   );
 
   const insertedRow = await get(
-    "INSERT INTO books(title) VALUES(?) RETURNING id",
+    "INSERT INTO books (title) VALUES (?) RETURNING id",
     "async",
   );
   console.log(insertedRow.id);
 
   const selectedrow = await get(
-    "SELECT * FROM books WHERE id = (?)",
+    "SELECT * FROM books WHERE id = ?",
     insertedRow.id,
   );
   console.log(selectedrow);
@@ -31,7 +31,7 @@ await timers.setTimeout(100);
   );
 
   try {
-    await get("INSERT INTO books(title) VALUES(?) RETURNING id", null);
+    await get("INSERT INTO books (title) VALUES (?) RETURNING id", null);
   } catch (err) {
     if (err.code === "SQLITE_CONSTRAINT") {
       console.error(err.message);
