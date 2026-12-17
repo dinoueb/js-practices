@@ -31,7 +31,7 @@ await db.run(
 try {
   await db.get("INSERT INTO books (title) VALUES (?) RETURNING id", null);
 } catch (err) {
-  if (err.code === "SQLITE_CONSTRAINT") {
+  if (err?.code === "SQLITE_CONSTRAINT") {
     console.error(err.message);
   } else {
     throw err;
@@ -41,7 +41,7 @@ try {
 try {
   await db.get("SELECT author FROM books");
 } catch (err) {
-  if (err.code === "SQLITE_ERROR") {
+  if (err?.code === "SQLITE_ERROR") {
     console.error(err.message);
   } else {
     throw err;
