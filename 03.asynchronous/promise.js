@@ -3,7 +3,9 @@ import { run, get } from "./sqlitePromise.js";
 
 // エラーなし
 run("CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT NOT NULL UNIQUE)")
-  .then(() => get("INSERT INTO books (title) VALUES (?) RETURNING id", "promise"))
+  .then(() =>
+    get("INSERT INTO books (title) VALUES (?) RETURNING id", "promise"),
+  )
   .then((row) => {
     console.log(row.id);
     return get("SELECT * FROM books WHERE id = ?", row.id);

@@ -10,9 +10,9 @@ db.run(
     db.get(
       "INSERT INTO books (title) VALUES (?) RETURNING id",
       "callback",
-      (err, row) => {
+      (_, row) => {
         console.log(row.id);
-        db.get("SELECT * FROM books WHERE id = ?", row.id, (err, row) => {
+        db.get("SELECT * FROM books WHERE id = ?", row.id, (_, row) => {
           console.log(row);
           db.run("DROP TABLE books");
         });
