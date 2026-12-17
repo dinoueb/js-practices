@@ -4,25 +4,13 @@ import sqlite3 from "sqlite3";
 
 const db = new sqlite3.Database(":memory:");
 
-const parseArgs = (args) => {
-  return typeof args.at(-1) === "function"
-    ? [args.slice(0, -1), args.at(-1)]
-    : [args, null];
-};
-
 const run = (sql, ...args) => {
   return new Promise((resolve, reject) => {
-    const [params, callbackFn] = parseArgs(args);
-
-    db.run(sql, params, function (err) {
-      if (callbackFn) {
-        callbackFn(err, this);
+    db.run(sql, args, function (err) {
+      if (err) {
+        reject(err);
       } else {
-        if (err) {
-          reject(err);
-        } else {
-          resolve(this);
-        }
+        resolve(this);
       }
     });
   });
@@ -30,17 +18,11 @@ const run = (sql, ...args) => {
 
 const get = (sql, ...args) => {
   return new Promise((resolve, reject) => {
-    const [params, callbackFn] = parseArgs(args);
-
-    db.get(sql, params, (err, row) => {
-      if (callbackFn) {
-        callbackFn(err, row);
+    db.get(sql, args, (err, row) => {
+      if (err) {
+        reject(err);
       } else {
-        if (err) {
-          reject(err);
-        } else {
-          resolve(row);
-        }
+        resolve(row);
       }
     });
   });
