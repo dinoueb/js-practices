@@ -1,6 +1,6 @@
 import sqlite3 from "sqlite3";
 
-import { DatabaseWrapper } from "./databaseWrapper.js";
+import DatabaseWrapper from "./databaseWrapper.js";
 
 const db = new DatabaseWrapper(new sqlite3.Database(":memory:"));
 

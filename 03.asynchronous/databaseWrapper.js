@@ -1,6 +1,4 @@
-export { DatabaseWrapper };
-
-class DatabaseWrapper {
+export default class DatabaseWrapper {
   #db;
 
   constructor(db) {
